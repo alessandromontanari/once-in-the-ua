@@ -25,7 +25,7 @@ const iconTypeToFunction = {
     'volunteer': addVolunteerToMap,
     'shield': addCombinedArmsToMap,
     'infantry_fighting_vehicle': addMotorizedRifleToMap,
-    'infantry': addInfantryToMap
+    'infantry': addOrcToMap
 };
 
 /**
@@ -64,6 +64,27 @@ const iconSizes = {
 };
 
 /**
+ * Creates an SVG for an orc with a specified size, using the orcSketch template from ./js/orc-sketch.js.
+ * @param {number} size - The size of the SVG.
+ * @param {number} rotation - The rotation angle in degrees.
+ * @param {boolean} flipX - Whether to flip the SVG horizontally.
+ * @param {boolean} flipY - Whether to flip the SVG vertically.
+ * @returns {string} The SVG string.
+ */
+function createOrcSvg(size = 60, rotation = 0, flipX = false, flipY = false) {
+  const scaleX = flipX ? -1 : 1;
+  const scaleY = flipY ? -1 : 1;
+
+  return `
+    <svg width="${size}" height="${size}" viewBox="-5 0 120 120" 
+    xmlns="http://www.w3.org/2000/svg" 
+    style="transform: rotate(${rotation}deg) scale(${scaleX}, ${scaleY}); transform-origin: center;">
+      ${window.orcSketch}
+    </svg>
+  `;
+}
+
+/**
  * Creates an SVG for a tank with a specified size, using the tankSketch template from ./js/tank-sketch.js.
  * @param {number} size - The size of the SVG.
  * @param {number} rotation - The rotation angle in degrees.
@@ -97,26 +118,28 @@ function createIconSvg(iconType, size = 40, rotation = 0, flipX = false, flipY =
     // Tank uses a special SVG creation function
     if (iconType === 'tank') {
         return createTankSvg(size, rotation, flipX, flipY);
+    } else if (iconType === 'infantry') {
+        return createOrcSvg(size, rotation, flipX, flipY);
+    } else {
+      const path = svgPaths[iconType];
+      if (!path) {
+          console.warn(`No SVG path for icon type: ${iconType}, using default`);
+          return createIconSvg('infantry', size, rotation, flipX, flipY);
+      }
+      
+      const scaleX = flipX ? -1 : 1;
+      const scaleY = flipY ? -1 : 1;
+      const viewBox = iconViewBoxes[iconType] || iconViewBoxes.default;
+      const actualSize = size;
+      
+      return `
+          <svg width="${actualSize}" height="${actualSize}" viewBox="${viewBox}"
+          xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+          style="transform: rotate(${rotation}deg) scale(${scaleX}, ${scaleY}); transform-origin: center;">
+              ${path}
+          </svg>
+      `;
     }
-    
-    const path = svgPaths[iconType];
-    if (!path) {
-        console.warn(`No SVG path for icon type: ${iconType}, using default`);
-        return createIconSvg('infantry', size, rotation, flipX, flipY);
-    }
-    
-    const scaleX = flipX ? -1 : 1;
-    const scaleY = flipY ? -1 : 1;
-    const viewBox = iconViewBoxes[iconType] || iconViewBoxes.default;
-    const actualSize = size;
-    
-    return `
-        <svg width="${actualSize}" height="${actualSize}" viewBox="${viewBox}"
-        xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-        style="transform: rotate(${rotation}deg) scale(${scaleX}, ${scaleY}); transform-origin: center;">
-            ${path}
-        </svg>
-    `;
 }
 
 /**
@@ -300,8 +323,21 @@ function addMotorizedRifleToMap(lat, lng, rotation = 0, flipX = false, flipY = f
     return addGenericIconToMap(lat, lng, 'motorized_rifle', 40, rotation, flipX, flipY);
 }
 
+// /**
+//  * Add infantry icon to map
+//  * @param {number} lat - The latitude of the marker.
+//  * @param {number} lng - The longitude of the marker.
+//  * @param {number} rotation - The rotation angle in degrees.
+//  * @param {boolean} flipX - Whether to flip the SVG horizontally.
+//  * @param {boolean} flipY - Whether to flip the SVG vertically.
+//  * @returns {L.Marker} The added marker.
+//  */
+// function addInfantryToMap(lat, lng, rotation = 0, flipX = false, flipY = false) {
+//     return addGenericIconToMap(lat, lng, 'infantry', 40, rotation, flipX, flipY);
+// }
+
 /**
- * Add infantry icon to map
+ * Adds an orc marker to the map at the specified coordinates.
  * @param {number} lat - The latitude of the marker.
  * @param {number} lng - The longitude of the marker.
  * @param {number} rotation - The rotation angle in degrees.
@@ -309,8 +345,15 @@ function addMotorizedRifleToMap(lat, lng, rotation = 0, flipX = false, flipY = f
  * @param {boolean} flipY - Whether to flip the SVG vertically.
  * @returns {L.Marker} The added marker.
  */
-function addInfantryToMap(lat, lng, rotation = 0, flipX = false, flipY = false) {
-    return addGenericIconToMap(lat, lng, 'infantry', 40, rotation, flipX, flipY);
+function addOrcToMap(lat, lng, rotation = 0, flipX = false, flipY = false) {
+  const orcIcon = L.divIcon({
+    html: createOrcSvg(35, rotation, flipX, flipY),
+    className: 'orc-marker',
+    iconSize: [40, 40],
+    iconAnchor: [20, 20]
+  });
+
+  return L.marker([lat, lng], { icon: orcIcon }).addTo(window.map);
 }
 
 /**

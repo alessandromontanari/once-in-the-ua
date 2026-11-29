@@ -1,45 +1,4 @@
 /**
- * Creates an SVG for an orc with a specified size, using the orcSketch template from ./js/orc-sketch.js.
- * @param {number} size - The size of the SVG.
- * @param {number} rotation - The rotation angle in degrees.
- * @param {boolean} flipX - Whether to flip the SVG horizontally.
- * @param {boolean} flipY - Whether to flip the SVG vertically.
- * @returns {string} The SVG string.
- */
-function createOrcSvg(size = 60, rotation = 0, flipX = false, flipY = false) {
-  const scaleX = flipX ? -1 : 1;
-  const scaleY = flipY ? -1 : 1;
-
-  return `
-    <svg width="${size}" height="${size}" viewBox="-5 0 120 120" 
-    xmlns="http://www.w3.org/2000/svg" 
-    style="transform: rotate(${rotation}deg) scale(${scaleX}, ${scaleY}); transform-origin: center;">
-      ${window.orcSketch}
-    </svg>
-  `;
-}
-
-/**
- * Adds an orc marker to the map at the specified coordinates.
- * @param {number} lat - The latitude of the marker.
- * @param {number} lng - The longitude of the marker.
- * @param {number} rotation - The rotation angle in degrees.
- * @param {boolean} flipX - Whether to flip the SVG horizontally.
- * @param {boolean} flipY - Whether to flip the SVG vertically.
- * @returns {L.Marker} The added marker.
- */
-function addOrcToMap(lat, lng, rotation = 0, flipX = false, flipY = false) {
-  const orcIcon = L.divIcon({
-    html: createOrcSvg(35, rotation, flipX, flipY),
-    className: 'orc-marker',
-    iconSize: [40, 40],
-    iconAnchor: [20, 20]
-  });
-
-  return L.marker([lat, lng], { icon: orcIcon }).addTo(window.map);
-}
-
-/**
  * Creates an SVG for a russian flag, using the russiaFlag template from ./js/flag-sketches.js.
  * @param {number} size - The size of the SVG.
  * @returns {string} The SVG string.
