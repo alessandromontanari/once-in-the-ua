@@ -1,6 +1,6 @@
-# Once in the UA
+# Once in Ukraine
 
-The country code for Ukraine, "UA", comes from the country's official name in Ukrainian: "Україна" (Ukraïna).
+"Україна" (Ukraïna).
 
 Слава Україні! Героям слава!
 
@@ -12,20 +12,12 @@ In the hope that history will not be forgotten.
 
 ## Changelog
 
-I started to work on this project on the 17th of September, 2026. 
+I started working on this project on 17 September 2026. 
 
 This was 1667 days since russia's full-scale invasion of Ukraine began. 
 Or 4593 days since russia began occupying Crimea (factual start of the Russo-Ukrainian war)
 
 Ref: [https://day.alerts.in.ua/en.](https://day.alerts.in.ua/en.).
-
-## Instructions
-
-The citations can be compiled via the Rust script:
-```
-cd ssr-citations
-cargo clean && cargo run
-```
 
 ## Roadmap
 
@@ -35,7 +27,7 @@ cargo clean && cargo run
       <li>fix initial zoom, and fractional zoom; DONE</li>
       <li>fix map container dimension; DONE</li>
       <li>highlight Ukraine borders; DONE</li>
-      <li>find a way of highlighting occupied zones getting data from DeepState? TODO</li>
+      <li>find a way of highlighting occupied zones getting data from DeepState? DONE</li>
     </ol>
   <li>CSS in stylesheet DONE</li>
   <li>Add tanks and orcs DONE</li>
