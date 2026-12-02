@@ -59,11 +59,6 @@ function addUkraineFlagToMap(lat, lng) {
 }
 
 addrussiaFlagToMap(51.380617, 36.319933, 0);
-// Place orc near Belgorod
-addOrcToMap(50.780617, 36.519933, 0);
-// Place tank near Belgorod
-// addTankToMap(50.780617, 36.319933, 0, flipX = true, flipY = false);
 
 // near Kyiv
 addUkraineFlagToMap(49.251494, 32.516949, 0);
-// addTankToMap(49.651494, 32.516949, 0);
